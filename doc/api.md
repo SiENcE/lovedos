@@ -319,7 +319,7 @@ Returns the time between the last two frames.
 ##### love.timer.getAverageDelta()
 Returns the average delta time over the last second.
 
-##### love.timer.getFps()
+##### love.timer.getFPS()
 Returns the current frames per second
 
 ##### love.timer.getTime()
@@ -754,295 +754,25 @@ available.
 
 
 ### love.event
-##### love.image
-##### love.image.newImageData(width, height)
-##### love.image.newImageData(filename)
-Returns a new Image: LoveDOS' Images are also LÖVE's ImageData. Compressed
-image formats are not supported.
-
-
-### love.window
-LoveDOS always runs fullscreen at 320x200 in 256 colors.
-
-##### love.window.setVSync(vsync)
-##### love.window.getVSync()
-If `vsync` is `1` presenting waits for the VGA's vertical retrace, which
-avoids tearing but limits the frame rate to 70 frames per second. Disabled by
-default; it can also be set with `t.window.vsync` in
-[conf.lua](#configuration-conflua).
-
-##### love.window.showMessageBox(title, message [, buttons])
-Shows the message on screen until a key is pressed.
-
-The other functions of LÖVE's `love.window` exist for compatibility:
-`getMode()` returns `320, 200` and the flags, `setMode()` returns whether the
-requested size is 320x200, `getTitle()` and `setTitle()` store the title and
-functions like `getFullscreen()`, `hasFocus()`, `getDPIScale()`,
-`getDesktopDimensions()` and `getSafeArea()` describe the screen.
-
-
-### love.data
-##### love.data.encode(container, format, source [, linelength])
-##### love.data.decode(container, format, source)
-Encode and decode data as `"base64"` or `"hex"`. `container` is `"string"`
-or `"data"` (a ByteData object with `getString()` and `getSize()`).
-
-##### love.data.newByteData(string or size)
-Returns a ByteData object.
-
-##### love.data.pack(container, format, ...)
-##### love.data.unpack(format, data [, position])
-##### love.data.getPackedSize(format)
-Pack and unpack values into binary data with the format options of Lua 5.3's
-`string.pack`: `<`, `>`, `=`, `b`, `B`, `h`, `H`, `i[n]`, `I[n]`, `l`, `L`,
-`j`, `J`, `f`, `d`, `n`, `s[n]`, `z` and `x`. Compression and hashing are not
-available.
-
-
-### love.event.quit([status])
+##### love.event.quit([status])
 Pushes the `quit` event with the given `status`. `status` is `0` by default.
 
-##### love.image
-##### love.image.newImageData(width, height)
-##### love.image.newImageData(filename)
-Returns a new Image: LoveDOS' Images are also LÖVE's ImageData. Compressed
-image formats are not supported.
-
-
-### love.window
-LoveDOS always runs fullscreen at 320x200 in 256 colors.
-
-##### love.window.setVSync(vsync)
-##### love.window.getVSync()
-If `vsync` is `1` presenting waits for the VGA's vertical retrace, which
-avoids tearing but limits the frame rate to 70 frames per second. Disabled by
-default; it can also be set with `t.window.vsync` in
-[conf.lua](#configuration-conflua).
-
-##### love.window.showMessageBox(title, message [, buttons])
-Shows the message on screen until a key is pressed.
-
-The other functions of LÖVE's `love.window` exist for compatibility:
-`getMode()` returns `320, 200` and the flags, `setMode()` returns whether the
-requested size is 320x200, `getTitle()` and `setTitle()` store the title and
-functions like `getFullscreen()`, `hasFocus()`, `getDPIScale()`,
-`getDesktopDimensions()` and `getSafeArea()` describe the screen.
-
-
-### love.data
-##### love.data.encode(container, format, source [, linelength])
-##### love.data.decode(container, format, source)
-Encode and decode data as `"base64"` or `"hex"`. `container` is `"string"`
-or `"data"` (a ByteData object with `getString()` and `getSize()`).
-
-##### love.data.newByteData(string or size)
-Returns a ByteData object.
-
-##### love.data.pack(container, format, ...)
-##### love.data.unpack(format, data [, position])
-##### love.data.getPackedSize(format)
-Pack and unpack values into binary data with the format options of Lua 5.3's
-`string.pack`: `<`, `>`, `=`, `b`, `B`, `h`, `H`, `i[n]`, `I[n]`, `l`, `L`,
-`j`, `J`, `f`, `d`, `n`, `s[n]`, `z` and `x`. Compression and hashing are not
-available.
-
-
-### love.event.push(name, ...)
+##### love.event.push(name, ...)
 Adds an event to the queue. The default `love.run()` calls
 `love.handlers[name](...)` for each event; add a function to `love.handlers`
 to handle custom events.
 
-##### love.image
-##### love.image.newImageData(width, height)
-##### love.image.newImageData(filename)
-Returns a new Image: LoveDOS' Images are also LÖVE's ImageData. Compressed
-image formats are not supported.
-
-
-### love.window
-LoveDOS always runs fullscreen at 320x200 in 256 colors.
-
-##### love.window.setVSync(vsync)
-##### love.window.getVSync()
-If `vsync` is `1` presenting waits for the VGA's vertical retrace, which
-avoids tearing but limits the frame rate to 70 frames per second. Disabled by
-default; it can also be set with `t.window.vsync` in
-[conf.lua](#configuration-conflua).
-
-##### love.window.showMessageBox(title, message [, buttons])
-Shows the message on screen until a key is pressed.
-
-The other functions of LÖVE's `love.window` exist for compatibility:
-`getMode()` returns `320, 200` and the flags, `setMode()` returns whether the
-requested size is 320x200, `getTitle()` and `setTitle()` store the title and
-functions like `getFullscreen()`, `hasFocus()`, `getDPIScale()`,
-`getDesktopDimensions()` and `getSafeArea()` describe the screen.
-
-
-### love.data
-##### love.data.encode(container, format, source [, linelength])
-##### love.data.decode(container, format, source)
-Encode and decode data as `"base64"` or `"hex"`. `container` is `"string"`
-or `"data"` (a ByteData object with `getString()` and `getSize()`).
-
-##### love.data.newByteData(string or size)
-Returns a ByteData object.
-
-##### love.data.pack(container, format, ...)
-##### love.data.unpack(format, data [, position])
-##### love.data.getPackedSize(format)
-Pack and unpack values into binary data with the format options of Lua 5.3's
-`string.pack`: `<`, `>`, `=`, `b`, `B`, `h`, `H`, `i[n]`, `I[n]`, `l`, `L`,
-`j`, `J`, `f`, `d`, `n`, `s[n]`, `z` and `x`. Compression and hashing are not
-available.
-
-
-### love.event.poll()
+##### love.event.poll()
 Returns an iterator over the queued events:
 `for name, a, b, c, d, e, f in love.event.poll() do ... end`.
 
-##### love.image
-##### love.image.newImageData(width, height)
-##### love.image.newImageData(filename)
-Returns a new Image: LoveDOS' Images are also LÖVE's ImageData. Compressed
-image formats are not supported.
-
-
-### love.window
-LoveDOS always runs fullscreen at 320x200 in 256 colors.
-
-##### love.window.setVSync(vsync)
-##### love.window.getVSync()
-If `vsync` is `1` presenting waits for the VGA's vertical retrace, which
-avoids tearing but limits the frame rate to 70 frames per second. Disabled by
-default; it can also be set with `t.window.vsync` in
-[conf.lua](#configuration-conflua).
-
-##### love.window.showMessageBox(title, message [, buttons])
-Shows the message on screen until a key is pressed.
-
-The other functions of LÖVE's `love.window` exist for compatibility:
-`getMode()` returns `320, 200` and the flags, `setMode()` returns whether the
-requested size is 320x200, `getTitle()` and `setTitle()` store the title and
-functions like `getFullscreen()`, `hasFocus()`, `getDPIScale()`,
-`getDesktopDimensions()` and `getSafeArea()` describe the screen.
-
-
-### love.data
-##### love.data.encode(container, format, source [, linelength])
-##### love.data.decode(container, format, source)
-Encode and decode data as `"base64"` or `"hex"`. `container` is `"string"`
-or `"data"` (a ByteData object with `getString()` and `getSize()`).
-
-##### love.data.newByteData(string or size)
-Returns a ByteData object.
-
-##### love.data.pack(container, format, ...)
-##### love.data.unpack(format, data [, position])
-##### love.data.getPackedSize(format)
-Pack and unpack values into binary data with the format options of Lua 5.3's
-`string.pack`: `<`, `>`, `=`, `b`, `B`, `h`, `H`, `i[n]`, `I[n]`, `l`, `L`,
-`j`, `J`, `f`, `d`, `n`, `s[n]`, `z` and `x`. Compression and hashing are not
-available.
-
-
-### love.event.pump()
+##### love.event.pump()
 Adds the events from the keyboard, mouse and joysticks to the queue.
 
-##### love.image
-##### love.image.newImageData(width, height)
-##### love.image.newImageData(filename)
-Returns a new Image: LoveDOS' Images are also LÖVE's ImageData. Compressed
-image formats are not supported.
-
-
-### love.window
-LoveDOS always runs fullscreen at 320x200 in 256 colors.
-
-##### love.window.setVSync(vsync)
-##### love.window.getVSync()
-If `vsync` is `1` presenting waits for the VGA's vertical retrace, which
-avoids tearing but limits the frame rate to 70 frames per second. Disabled by
-default; it can also be set with `t.window.vsync` in
-[conf.lua](#configuration-conflua).
-
-##### love.window.showMessageBox(title, message [, buttons])
-Shows the message on screen until a key is pressed.
-
-The other functions of LÖVE's `love.window` exist for compatibility:
-`getMode()` returns `320, 200` and the flags, `setMode()` returns whether the
-requested size is 320x200, `getTitle()` and `setTitle()` store the title and
-functions like `getFullscreen()`, `hasFocus()`, `getDPIScale()`,
-`getDesktopDimensions()` and `getSafeArea()` describe the screen.
-
-
-### love.data
-##### love.data.encode(container, format, source [, linelength])
-##### love.data.decode(container, format, source)
-Encode and decode data as `"base64"` or `"hex"`. `container` is `"string"`
-or `"data"` (a ByteData object with `getString()` and `getSize()`).
-
-##### love.data.newByteData(string or size)
-Returns a ByteData object.
-
-##### love.data.pack(container, format, ...)
-##### love.data.unpack(format, data [, position])
-##### love.data.getPackedSize(format)
-Pack and unpack values into binary data with the format options of Lua 5.3's
-`string.pack`: `<`, `>`, `=`, `b`, `B`, `h`, `H`, `i[n]`, `I[n]`, `l`, `L`,
-`j`, `J`, `f`, `d`, `n`, `s[n]`, `z` and `x`. Compression and hashing are not
-available.
-
-
-### love.event.wait()
+##### love.event.wait()
 Waits for an event and returns it.
 
-##### love.image
-##### love.image.newImageData(width, height)
-##### love.image.newImageData(filename)
-Returns a new Image: LoveDOS' Images are also LÖVE's ImageData. Compressed
-image formats are not supported.
-
-
-### love.window
-LoveDOS always runs fullscreen at 320x200 in 256 colors.
-
-##### love.window.setVSync(vsync)
-##### love.window.getVSync()
-If `vsync` is `1` presenting waits for the VGA's vertical retrace, which
-avoids tearing but limits the frame rate to 70 frames per second. Disabled by
-default; it can also be set with `t.window.vsync` in
-[conf.lua](#configuration-conflua).
-
-##### love.window.showMessageBox(title, message [, buttons])
-Shows the message on screen until a key is pressed.
-
-The other functions of LÖVE's `love.window` exist for compatibility:
-`getMode()` returns `320, 200` and the flags, `setMode()` returns whether the
-requested size is 320x200, `getTitle()` and `setTitle()` store the title and
-functions like `getFullscreen()`, `hasFocus()`, `getDPIScale()`,
-`getDesktopDimensions()` and `getSafeArea()` describe the screen.
-
-
-### love.data
-##### love.data.encode(container, format, source [, linelength])
-##### love.data.decode(container, format, source)
-Encode and decode data as `"base64"` or `"hex"`. `container` is `"string"`
-or `"data"` (a ByteData object with `getString()` and `getSize()`).
-
-##### love.data.newByteData(string or size)
-Returns a ByteData object.
-
-##### love.data.pack(container, format, ...)
-##### love.data.unpack(format, data [, position])
-##### love.data.getPackedSize(format)
-Pack and unpack values into binary data with the format options of Lua 5.3's
-`string.pack`: `<`, `>`, `=`, `b`, `B`, `h`, `H`, `i[n]`, `I[n]`, `l`, `L`,
-`j`, `J`, `f`, `d`, `n`, `s[n]`, `z` and `x`. Compression and hashing are not
-available.
-
-
-### love.event.clear()
+##### love.event.clear()
 Removes all queued events.
 
 

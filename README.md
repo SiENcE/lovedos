@@ -5,10 +5,16 @@ subset of the [LÖVE](https://love2d.org/) API.
 ![screenshot](https://cloud.githubusercontent.com/assets/3920290/21948750/ed49e9a6-d9e4-11e6-960a-1fac0ec41ee0.gif)
 
 ## Getting started
-You can download LoveDOS from the
-[releases page](https://github.com/rxi/lovedos/releases). If you're not
-using DOS as your operating system then [DOSbox](http://www.dosbox.com/) can be
-used to emulate a DOS computer.
+There are no precompiled binaries of this version yet, so `love.exe` has to be
+built from source: see [doc/building.md](doc/building.md). The
+[releases page](https://github.com/rxi/lovedos/releases) of the original
+project only provides version 0.2.1 from 2017, which lacks many of the features
+described here.
+
+`love.exe` needs a DPMI host: place `CWSDPMI.EXE` (from
+[csdpmi7b.zip](https://www.delorie.com/pub/djgpp/current/v2misc/csdpmi7b.zip))
+in the same directory. If you're not using DOS as your operating system then
+[DOSBox](http://www.dosbox.com/) can be used to emulate a DOS computer.
 
 When you run `love.exe` it will expect its first argument to be your game's
 directory. The file `main.lua` will then be searched for and executed. If, for
@@ -33,6 +39,10 @@ function love.keypressed(key)
 end
 ```
 
+The [demo](demo/main.lua) directory contains a tour of what LoveDOS can do --
+shapes, images, text, audio, input, maths and files -- which can be run with
+`love demo`.
+
 The [doc/api.md](doc/api.md) file provides a reference and overview of all of
 the built-in LoveDOS modules, functions and callbacks.
 
@@ -41,8 +51,11 @@ packaging your game for distribution.
 
 
 ## System requirements
-* A 386 or better. A math coprocessor (387) is strongly recommended: Lua uses
-  floating point for all numbers, which is very slow when emulated
+* A 386 or better with a math coprocessor (a 387, or the one built into the
+  486DX and later): Lua uses floating point for all numbers and LoveDOS doesn't
+  start without one. DJGPP's emulator `emu387.dxe` didn't help when tested in
+  DOSBox-X and hasn't been tried on real hardware
+* A DPMI host such as `CWSDPMI.EXE`
 * VGA
 * A Sound Blaster 16 (or compatible) for sound; LoveDOS runs without one
 * Enough RAM for your game's assets: all memory is locked as the audio
@@ -61,7 +74,9 @@ Operation                               | 386DX-30 | 486DX2-66
 ----------------------------------------|----------|----------
 Audio mixing, 1 source (22kHz)          | 17% CPU  | 3.6% CPU
 Audio mixing, 4 sources (22kHz)         | 41% CPU  | 8.7% CPU
-Audio mixing, 4 sources (44kHz or pitched) | 85-94% CPU | 18-20% CPU
+Audio mixing, 4 sources (44kHz stereo or pitched) | 81-88% CPU | 17-19% CPU
+Audio mixing, 3 sources (44kHz mono)    | 77% CPU  | 16% CPU
+Audio mixing, 4 sources (44kHz mono)    | overloaded | 21% CPU
 Tracker music, 4 channel MOD (render + mix) | 60% CPU | 14% CPU
 Tracker music, 8 channel MOD (render + mix) | 95% CPU | 22% CPU
 `love.graphics.clear()`                 | 3.0ms    | 0.63ms
@@ -77,12 +92,14 @@ Text object, 43 characters              | 1.5ms    | 0.32ms
 `Source:setPosition()`                  | 0.22ms   | 0.05ms
 
 Some tips for keeping games fast on slow machines:
-* Use 22050Hz (or lower) sound files and avoid `Source:setPitch()` where
-  possible: sources with other sample rates or a pitch need interpolation,
-  which roughly doubles their mixing cost. When no source is playing mixing
-  costs almost nothing (about 1% on a 386).
+* Use 22050Hz sound files and avoid `Source:setPitch()` where possible: sources
+  with any other sample rate (including lower ones such as 11025Hz) or a pitch
+  need interpolation, which roughly doubles their mixing cost. When no source
+  is playing mixing costs almost nothing (about 1% on a 386).
 * Positional audio is calculated when a source or the listener changes, not
-  while mixing, so positioned sources cost no more to play than others.
+  while mixing, so positioned sources cost no more to play than others with a
+  changed volume. Sources at full volume without a position are the cheapest
+  (4 sources take 40% instead of 48% CPU on a 386).
 * Rotated and scaled drawing maps every pixel individually and is 6-7 times
   slower than normal drawing; mirroring with a scale of `-1` is fast.
 * Text is expensive: use `love.graphics.newText()` for text which doesn't

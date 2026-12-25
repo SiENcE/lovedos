@@ -1,13 +1,13 @@
 # Building LoveDOS
-Although LoveDOS provides precompiled binaries on the
-[releases page](https://github.com/rxi/lovedos/releases), you may still wish to
-build the project's source if you want to make changes to the project.
+There are no precompiled binaries of this version yet; the
+[releases page](https://github.com/rxi/lovedos/releases) of the original
+project only provides version 0.2.1 from 2017.
 
 
 ## Requirements
 LoveDOS depends on the following being installed before building:
-* **[Python2.7](https://www.python.org/)** is required by build.py, the build
-  script
+* **[Python](https://www.python.org/)** 3 (or 2.7) is required by build.py, the
+  build script
 * **[DJGPP cross compiler](https://github.com/andrewwutw/build-djgpp)** 
   is required to compile the source files
 
@@ -22,7 +22,7 @@ correct value.
 
 Assuming the COMPILER variable is correctly set the script should be run:
 ```
-./build.py
+python3 build.py
 ```
  The script will output the following line when it starts:
 ```
