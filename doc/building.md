@@ -14,17 +14,19 @@ LoveDOS depends on the following being installed before building:
 
 ## Building
 To compile you should clone the git repository or
-[download the .zip](https://github.com/rxi/lovedos/archive/master.zip) of it.
-Once this is done you should open the build.py file in an editor and check to
-make sure the COMPILER variable is set to the correct command as to run DJGPP's
-gcc executable; change the COMPILER variable's value if it is not set to the
-correct value.
+[download the .zip](https://github.com/SiENcE/lovedos/archive/master.zip) of it.
 
-Assuming the COMPILER variable is correctly set the script should be run:
+By default build.py runs DJGPP's gcc as `i586-pc-msdosdjgpp-gcc`, which has to
+be in the `PATH`:
 ```
 python3 build.py
 ```
- The script will output the following line when it starts:
+If yours has another name or isn't in the `PATH`, set the environment variable
+`DJGPP_CC` to the command:
+```
+DJGPP_CC=/path/to/i586-pc-msdosdjgpp-gcc python3 build.py
+```
+The script will output the following line when it starts:
 ```
 compiling...
 ```
@@ -32,4 +34,4 @@ Within a minute the script should finish and display the following line:
 ```
 done
 ```
-There should now be a file named "love.exe" in the "bin/" directory
+There should now be a file named "love.exe" in the "bin/" directory.

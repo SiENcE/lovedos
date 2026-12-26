@@ -762,7 +762,8 @@ Returns a new [RandomGenerator](#randomgenerator).
 
 ##### love.math.noise(x [, y [, z [, w]]])
 Returns simplex (1 and 2 dimensions) or Perlin (3 and 4 dimensions) noise in
-the range `0` to `1`.
+the range `0` to `1`. With 2 dimensions the values are closer to `0.5` than those
+of LÖVE 11.5, by a factor of 40 / 45.23.
 
 ##### love.math.isConvex(vertices)
 Returns `true` if the polygon (`x1, y1, x2, y2, ...` or a table of them) is
@@ -905,6 +906,9 @@ directory.
 ##### Image:renderTo(func)
 Calls `func` with the image as the current canvas.
 
+##### Image:replacePixels(image)
+Copies `image` to the top left corner of this image.
+
 LÖVE's Texture methods (`getFilter()`, `setFilter()`, `getWrap()`,
 `getFormat()`, `getPixelDimensions()`, `getDPIScale()`, ...) are provided for
 compatibility.
@@ -955,6 +959,9 @@ Returns `true` if the font has glyphs for all the characters.
 Returns the width of the widest line and a table containing the lines the
 `text` string is split into when wrapped at `limit` pixels, as done by
 `love.graphics.printf()`.
+
+`getKerning()` returns `0`; `setFallbacks()`, `setFilter()`, `getFilter()` and
+`getDPIScale()` exist for compatibility.
 
 
 ### Source
@@ -1114,7 +1121,8 @@ Set and get the position in seconds.
 ##### Decoder:getSampleRate()
 ##### Decoder:getBitDepth()
 ##### Decoder:getChannelCount()
-Return the duration in seconds and the format of the audio.
+Return the duration in seconds and the format of the audio. `getChannels()` is
+the LÖVE 0.10 name of `getChannelCount()`.
 
 ##### Decoder:clone()
 Returns a new decoder for the same file.
@@ -1188,7 +1196,8 @@ Gets and sets the number of sprites which fit without growing the buffer.
 
 ##### SpriteBatch:getTexture()
 ##### SpriteBatch:setTexture(image)
-Gets and sets the image used by the sprites.
+Gets and sets the image used by the sprites. `getImage()` and `setImage()` do
+the same.
 
 ##### SpriteBatch:setDrawRange([start, count])
 Only draws `count` sprites starting with the `start`th one (counted from `1`).
@@ -1580,6 +1589,8 @@ Field              | Effect
 `t.identity`       | The save directory, see `love.filesystem.setIdentity()`
 `t.version`        | `"11.0"` or later selects LÖVE 11's color range (below)
 `t.modules.<name>` | `false` removes `love.<name>`. Disabling `audio` also leaves the Sound Blaster untouched, which saves the CPU time used for mixing
+`t.window.vsync`   | `1` waits for the vertical retrace, see `love.window.setVSync()`
+`t.window.title`   | Returned by `love.window.getTitle()`; not shown
 
 #### Colors
 By default colors are given and returned as red, green and blue values from
