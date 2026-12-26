@@ -31,6 +31,7 @@ typedef struct {
 #define LUAOBJ_TYPE_TEXT   (1 << 6)
 #define LUAOBJ_TYPE_RANDOMGENERATOR (1 << 7)
 #define LUAOBJ_TYPE_DECODER (1 << 8)
+#define LUAOBJ_TYPE_WORLD3D (1 << 9)
 
 /* Set in the header of objects freed early with Object:release() */
 #define LUAOBJ_RELEASED    (1u << 31)

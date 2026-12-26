@@ -70,12 +70,14 @@ int luaopen_spritebatch(lua_State *L);
 int luaopen_text(lua_State *L);
 int luaopen_randomgenerator(lua_State *L);
 int luaopen_decoder(lua_State *L);
+int luaopen_world3d(lua_State *L);
 int luaopen_lovemath(lua_State *L);
 int luaopen_joystick(lua_State *L);
 int luaopen_system(lua_State *L);
 int luaopen_event(lua_State *L);
 int luaopen_filesystem(lua_State *L);
 int luaopen_graphics(lua_State *L);
+int luaopen_graphics3d(lua_State *L);
 int luaopen_audio(lua_State *L);
 int luaopen_sound(lua_State *L);
 int luaopen_timer(lua_State *L);
@@ -97,6 +99,7 @@ int luaopen_love(lua_State *L) {
     luaopen_text,
     luaopen_randomgenerator,
     luaopen_decoder,
+    luaopen_world3d,
     NULL,
   };
   for (i = 0; classes[i]; i++) {
@@ -121,6 +124,7 @@ int luaopen_love(lua_State *L) {
     { "event",      luaopen_event       },
     { "filesystem", luaopen_filesystem  },
     { "graphics",   luaopen_graphics    },
+    { "graphics3d", luaopen_graphics3d  },
     { "audio",      luaopen_audio       },
     { "sound",      luaopen_sound       },
     { "math",       luaopen_lovemath    },

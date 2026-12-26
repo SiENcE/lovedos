@@ -213,11 +213,51 @@ local function graphicsBenchmarks()
 end
 
 
+local function graphics3dBenchmarks()
+  -- A hall of 10x10 cells with some solid ones, stairs and a few sprites
+  local g3 = love.graphics3d
+  local img = g.newCanvas(64, 64)
+  for y = 0, 63 do
+    for x = 0, 63 do
+      local v = (x % 32 == 0 or y % 16 == 0) and 40 or 120 + (x * 7 + y * 5) % 4 * 24
+      img:setPixel(x, y, v, v, v)
+    end
+  end
+  local spr = g.newCanvas(32, 32)
+  spr:renderTo(function() g.circle("fill", 16, 16, 15) end)
+  local tex, ball = g3.newTexture(img), g3.newTexture(spr)
+  local world = g3.newWorld(12, 12)
+  for y = 1, 10 do
+    for x = 1, 10 do
+      local solid = x % 3 == 0 and y % 3 == 0
+      world:setCell(x, y, solid and "solid" or "open", y > 7 and (y - 7) * 0.2 or 0, 1.5)
+      world:setTextures(x, y, tex, tex, tex)
+    end
+  end
+  for i = 1, 6 do world:newSprite(ball, i + 3.5, 4.5, 0, 0.5, 0.5) end
+  world:addLight(5, 5, 1, 8)
+  local bake = getTime()
+  world:bakeLights(0.2)
+  out("3D bakeLights, 92 cells", string.format("%8.1f ms", (getTime() - bake) * 1000))
+  world:setTorch(0.3)
+  world:setCamera(1.3, 1.3, 0.6, 0.8, -0.1)
+  world:draw()    -- The first time the table for the light is calculated
+  bench("3D view 320x200", function() world:draw() end)
+  bench("3D view 160x100", function() world:draw(0, 0, 160, 100) end)
+  g3.setDetail("low")
+  bench("3D view 320x200, low detail", function() world:draw() end)
+  g3.setDetail("high")
+  world:setCamera(1.3, 1.3, 0.6, 0.8, -1.5)
+  bench("3D view 320x200, floor only", function() world:draw() end)
+end
+
+
 function love.load(args)
   empty = timeit(function() end)
   out("LoveDOS", love.getVersion())
   audioBenchmarks()
   graphicsBenchmarks()
+  graphics3dBenchmarks()
   love.filesystem.write("bench.txt", table.concat(results, "\r\n") .. "\r\n")
   for _, a in ipairs(args) do
     if a == "--quit" then love.event.quit() end

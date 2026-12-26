@@ -116,3 +116,9 @@ so that ports don't need changes:
       `getSystemLimits`, `getCanvasFormats`, `getImageFormats`,
       `getTextureTypes`, `isGammaCorrect`, `isActive`, `getDPIScale`,
       `getPixelDimensions`, `getPixelWidth`, `getPixelHeight`
+
+
+## Beyond LÖVE
+
+- [x] `love.graphics3d`: a software renderer for textured 3D worlds, see
+      [engine3d.md](engine3d.md)

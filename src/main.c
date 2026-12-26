@@ -23,6 +23,7 @@
 #include "image.h"
 #include "palette.h"
 #include "package.h"
+#include "render3d.h"
 
 
 /* Lock all memory as it is allocated: the audio mixer runs inside the
@@ -39,6 +40,7 @@ static void deinit(void) {
   vga_deinit();
   keyboard_deinit();
   lua_close(L);
+  render3d_deinit();
   filesystem_deinit();
   if ( dmt_usage() > 0 ) {
     dmt_dump(stdout);

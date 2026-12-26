@@ -4,6 +4,7 @@
 * [love](#love)
 * [love.system](#lovesystem)
 * [love.graphics](#lovegraphics)
+* [love.graphics3d](#lovegraphics3d)
 * [love.timer](#lovetimer)
 * [love.keyboard](#lovekeyboard)
 * [love.mouse](#lovemouse)
@@ -34,6 +35,7 @@
 * [Source](#source)
 * [SoundData](#sounddata)
 * [Decoder](#decoder)
+* [World3D](#world3d)
 
 ##### [Callbacks](#callbacks-1)
 
@@ -308,6 +310,100 @@ Returns a copy of the screen (LÖVE 0.10).
 `getCanvasFormats()`, `getImageFormats()`, `getTextureTypes()`,
 `isGammaCorrect()`, `isActive()`, `getDPIScale()` and `getPixelDimensions()`
 are also provided for compatibility.
+
+
+### love.graphics3d
+A software renderer for textured 3D worlds in the style of Ultima Underworld:
+maps made of cells with sloped floors and ceilings, doors, water, sprites and
+models, with light and shadows. LÖVE has nothing like it; how it works is
+described in [engine3d.md](engine3d.md), and the [abyss](../abyss/main.lua)
+directory contains a demo.
+
+One unit is the size of a cell. `x` points east and `y` south, as on a map
+drawn on the screen, and `z` up. Angles are in radians: 0 is east and they grow
+clockwise as seen from above. Textures have 64 pixels per unit.
+
+```lua
+local g3 = love.graphics3d
+local world, brick
+
+function love.load()
+  brick = g3.newTexture(love.graphics.newImage("brick.png"))
+  world = g3.newWorld(8, 8)
+  for y = 1, 6 do
+    for x = 1, 6 do
+      world:setCell(x, y, "open", 0, 1)
+      world:setTextures(x, y, brick, brick, brick)
+    end
+  end
+  world:addLight(4, 4, 0.8, 5)
+  world:bakeLights(0.2)
+end
+
+function love.draw()
+  world:setCamera(2, 2, 0.5, love.timer.getTime())
+  world:draw()
+end
+```
+
+##### love.graphics3d.newWorld(width, height)
+Returns a new [World3D](#world3d) with the given number of cells, up to 64x64.
+All of them are solid at first.
+
+##### love.graphics3d.newTexture(image)
+Returns the id (a number) of a texture made from the image, which can be up to
+256x256 pixels. The image is copied. For textures which repeat (all those of
+the map) the width and height must be a power of two of at least 8; other sizes
+are fine for sprites. Textures made one after the other have consecutive ids.
+Up to 1023 can be created and they are kept until the program exits.
+
+Lit and distant surfaces use the closest colors the palette already contains,
+so load all images first and use palettes with several shades of each color.
+The table for this is calculated by the first `World3D:draw()` (or
+`prepareWater()`), which can take more than a second on a 486.
+
+##### love.graphics3d.newMesh(vertices, faces)
+Returns the id of a mesh for `World3D:newModel()`. `vertices` is a table of
+coordinates `{ x1, y1, z1, x2, y2, z2, ... }` (up to 256 vertices). Each of the
+up to 128 `faces` is a table with the numbers of its 3 to 8 vertices, clockwise
+as seen from outside, and the field `texture`. Faces must be flat and convex and
+are only visible from outside. The optional field `uv` has the texture
+coordinates in pixels of the first three vertices; by default the texture starts
+at the first vertex and its rows are parallel to the first edge.
+```lua
+-- A picture of one unit looking north
+g3.newMesh({ 0.5, 0, 1,  -0.5, 0, 1,  -0.5, 0, 0,  0.5, 0, 0 },
+           { { 1, 2, 3, 4, texture = picture } })
+```
+The faces of a model are sorted by distance, which is right for convex and
+other simple shapes, but not for ones which intersect or wrap around each other.
+
+##### love.graphics3d.setTextureFrame(texture, other)
+Shows the texture `other` wherever `texture` is used, for animations. Use
+`texture` itself as `other` to get the original back.
+
+##### love.graphics3d.setTextureOffset(texture, u, v)
+Moves a texture by a number of pixels, eg. for flowing water.
+
+##### love.graphics3d.prepareWater(texture)
+Calculates the mixed colors for a texture used by `World3D:setWater()`. Without
+it the water isn't drawn correctly. Call it after all images were loaded, as it
+only knows the colors existing by then.
+
+##### love.graphics3d.setShade(red, green, blue)
+Sets the color to which surfaces without light fade; black by default. Call it
+before `prepareWater()`.
+
+##### love.graphics3d.setGlow(red, green, blue)
+Makes a color glow: it isn't darkened, eg. for lava, flames or eyes.
+
+##### love.graphics3d.setFilter(filter)
+`"dither"` (the default) smooths the pixels of close textures by dithering
+between them. `"nearest"` shows them as squares. Both are equally fast.
+
+##### love.graphics3d.setDetail(detail)
+`"high"` is the default. `"low"` draws every second pixel and row, which takes
+about half the time.
 
 
 ### love.timer
@@ -1234,6 +1330,163 @@ arguments as `love.math.newTransform()`), `transformPoint(x, y)`,
 `getMatrix()` and `setMatrix(...)`; transforms can be multiplied with `*`.
 Transforms are only used for calculations: `love.graphics` can only translate
 the coordinate system (see `love.graphics.translate()`).
+
+
+### World3D
+Created by `love.graphics3d.newWorld()`. Cells are given by the position of
+their north-west corner starting at `0, 0`; positions within a cell work, too.
+An `edge` is one of `"north"`, `"east"`, `"south"` or `"west"`.
+
+##### World3D:getDimensions()
+Returns the width and height in cells.
+
+##### World3D:setCell(x, y, type [, floor, ceiling])
+Sets the type of a cell: `"solid"`, `"open"`, or `"nw"`, `"ne"`, `"se"` or
+`"sw"` for a diagonal wall with this corner being solid. `floor` and `ceiling`
+are the heights; the ceiling is 1 above the floor by default.
+
+##### World3D:getCell(x, y)
+Returns the type of a cell, `"solid"` outside of the world.
+
+##### World3D:setFloor(x, y, height)
+##### World3D:setFloor(x, y, nw, ne, se, sw)
+##### World3D:setCeiling(x, y, height)
+##### World3D:setCeiling(x, y, nw, ne, se, sw)
+Sets the height of the floor or ceiling, for the entire cell or for each corner.
+If the corners aren't on a plane the surface is folded along the diagonal from
+north-west to south-east.
+
+##### World3D:getFloor(x, y)
+##### World3D:getCeiling(x, y)
+Returns the height at a position, or nothing in solid cells.
+
+##### World3D:setTextures(x, y, floor, ceiling, wall [, step])
+Sets the textures of a cell. `wall` is used for its walls (also the diagonal
+one), `step` for the walls below and above neighbours with a different height;
+it is the same as `wall` by default. Use `0` to draw nothing.
+
+##### World3D:setWall(x, y, edge, texture [, step])
+Sets the texture of a single wall of a cell. The edge can also be `"diagonal"`.
+Pictures and switches are better made as a model with a single face slightly in
+front of the wall, which doesn't repeat on high walls.
+
+##### World3D:setWater(x, y [, height, texture])
+Fills a cell with translucent water up to the height. Without `height` the
+water is removed. See `love.graphics3d.prepareWater()`.
+
+##### World3D:getWater(x, y)
+Returns the height of the water, or nothing if there is none.
+
+##### World3D:isSeen(x, y)
+##### World3D:setSeen(x, y, seen)
+Whether a cell has ever been visible, for drawing maps.
+
+##### World3D:setDoor(x, y, edge, texture [, masked])
+Adds a door to the edge of a cell and returns its id. It is as high as the
+opening and slides up. If `masked` is `true` the texture's transparent pixels
+are see-through, eg. for a portcullis.
+
+##### World3D:setDoorOpen(door, open)
+##### World3D:getDoorOpen(door)
+Sets and gets how far a door is open, from 0 (closed) to 1.
+
+##### World3D:addLight(x, y, z, radius [, brightness])
+Adds a light. It is only visible after `bakeLights()`. A brightness of 1 shows
+textures in their own colors close to the light.
+
+##### World3D:clearLights()
+Removes all lights added by `addLight()`.
+
+##### World3D:bakeLights([ambient])
+Calculates the light and shadows of the map; `ambient` (0 by default) is the
+light everywhere. This is slow and meant to be done once when loading a level.
+Until it is called everything is lit fully.
+
+##### World3D:setDynamicLight(index [, x, y, z, radius [, brightness]])
+Sets one of 8 lights (`index` 1 to 8) which can change in every frame.
+They don't cast shadows, but walls and closed doors stop them. Without a
+position the light is turned off.
+
+##### World3D:setTorch(brightness)
+Sets the light carried by the camera; 0 by default.
+
+##### World3D:setFog(density)
+Sets how much light is lost per unit of distance; 0 by default.
+
+##### World3D:getLight(x, y, z)
+Returns the brightness at a position, without the torch.
+
+##### World3D:newSprite(texture, x, y, z, width, height [, views])
+Adds an image which always faces the camera and returns the object's id. The
+position is the middle of its lower edge. With `views` the object looks
+different from each direction: this many consecutive textures are used,
+starting with the front and going clockwise as seen from above.
+
+##### World3D:newModel(mesh, x, y, z [, angle, scale])
+Adds a model and returns the object's id.
+
+##### World3D:removeObject(id)
+Removes an object. Its id will be used again for new ones.
+
+##### World3D:setPosition(id, x, y [, z])
+##### World3D:getPosition(id)
+Sets and gets the position of an object.
+
+##### World3D:setAngle(id, angle)
+Sets the direction an object looks to.
+
+##### World3D:setSize(id, width [, height])
+Sets the size of a sprite, or the scale of a model.
+
+##### World3D:setTexture(id, texture)
+Sets the texture (or the first one, if it has several views) of a sprite.
+
+##### World3D:setVisible(id, visible)
+Hides or shows an object.
+
+##### World3D:setBright(id, bright)
+A bright object is always lit fully.
+
+##### World3D:setSolid(id [, width, depth, height])
+Makes an object an obstacle for `move()`, on which one can also stand: a box of
+this size around its position, which doesn't turn with it. Without a size it
+isn't solid.
+
+##### World3D:move(x, y, z, dx, dy, radius, height [, step, ignore])
+Moves a body by `dx, dy`, sliding along walls, closed doors and solid objects.
+`z` is the height of its feet, `step` the height it can climb. The object with
+the id `ignore` isn't an obstacle. Returns the new `x` and `y`, the height of
+the floor and the ceiling there and `false` if something was in the way,
+otherwise `true`. Falling and jumping are up to the game: compare `z` with the
+returned floor.
+
+##### World3D:raycast(x, y, z, dx, dy, dz, distance [, objects, ignore])
+Follows a ray into the direction `dx, dy, dz` and returns the first thing it
+hits within the distance: the kind (`"wall"`, `"floor"`, `"ceiling"`, `"door"`
+or `"object"`), its distance, the position `x, y, z`, the id of the door or
+object (otherwise `nil`), the position of the cell and the edge (for walls and
+doors; `"diagonal"` for a diagonal wall). Returns nothing if there is nothing.
+Objects are only included if `objects` is `true`.
+
+##### World3D:pick(x, y, width, height [, distance])
+The same as `raycast()` including objects, for the pixel `x, y` of a view with
+the given size, using the camera set last. The distance is 100 by default.
+
+##### World3D:project(x, y, z, width, height)
+Returns the pixel at which a position appears in a view of the given size, and
+its depth. Returns nothing if it is behind the camera.
+
+##### World3D:setCamera(x, y, z, yaw [, pitch, fov])
+Sets the position of the camera, its direction, how far it looks up (positive)
+or down (up to 1.5) and the horizontal field of view (1.2 by default).
+
+##### World3D:draw([x, y, width, height])
+Draws the world to this area of the screen or canvas, by default all of it. The
+color, transformation, scissor and blend mode of love.graphics have no effect.
+
+##### World3D:getStats()
+Returns the number of cells, polygons, spans and pixels drawn by the last call
+of `draw()`.
 
 
 ## Callbacks

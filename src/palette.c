@@ -101,3 +101,10 @@ int palette_idxToColor(int idx, int *rgb) {
   /* Return 0 for ok */
   return 0;
 }
+
+
+int palette_getCount(void) {
+  /* Returns the number of indices in use, including 0 (transparent) */
+  palette_init();
+  return palette_nextIdx;
+}
