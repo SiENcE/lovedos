@@ -1,6 +1,6 @@
 # LoveDOS
-A framework for making 2D DOS games in Lua. LoveDOS provides an API based on a
-subset of the [LÖVE](https://love2d.org/) API.
+A framework for making DOS games in Lua, in 2D and textured 3D. LoveDOS provides
+an API based on a subset of the [LÖVE](https://love2d.org/) API.
 
 ![screenshot](https://cloud.githubusercontent.com/assets/3920290/21948750/ed49e9a6-d9e4-11e6-960a-1fac0ec41ee0.gif)
 
@@ -41,7 +41,11 @@ end
 
 The [demo](demo/main.lua) directory contains a tour of what LoveDOS can do --
 shapes, images, text, audio, input, maths and files -- which can be run with
-`love demo`.
+`love demo`. The [abyss](abyss/main.lua) directory contains a small dungeon in
+the style of Ultima Underworld, which shows the 3D engine `love.graphics3d`: run
+it with `love abyss`, or `love abyss --tour` for a flight through it. The
+controls are listed in [abyss/README.md](abyss/README.md), and
+[doc/engine3d.md](doc/engine3d.md) describes how the engine works.
 
 The [doc/api.md](doc/api.md) file provides a reference and overview of all of
 the built-in LoveDOS modules, functions and callbacks.
@@ -90,6 +94,8 @@ SpriteBatch of 100 16x16 sprites        | 27ms     | 5.7ms
 Text object, 43 characters              | 1.5ms    | 0.32ms
 `printf()` 176 characters, wrapped      | 17ms     | 3.6ms
 `Source:setPosition()`                  | 0.22ms   | 0.05ms
+3D view of the abyss demo, 320x160      | 378ms    | 79ms
+3D view of the abyss demo, 320x160, low detail | 206ms | 43ms
 
 Some tips for keeping games fast on slow machines:
 * Use 22050Hz sound files and avoid `Source:setPitch()` where possible: sources
@@ -115,6 +121,8 @@ Some tips for keeping games fast on slow machines:
   (about 5MB per minute), which makes it as cheap to play as a sound.
 * Draw many pixels with a single `love.graphics.points()` call rather than
   many `love.graphics.point()` calls.
+* The 3D engine is meant for a fast 486 or better. See
+  [doc/engine3d.md](doc/engine3d.md#speed) for what makes it slow.
 * `love.graphics.setScissor()` makes clipped drawing cheaper, not more
   expensive.
 
