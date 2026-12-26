@@ -35,8 +35,12 @@ With "auto" detail a slow computer draws a coarser picture while the view moves.
 
 
 ## Running it on Windows
-`run-abyss.bat` in the main directory starts the demo in a DOSBox installed in
-WSL. It expects the WSL distribution and directories named at its top.
+The easiest way is [LÖVE](https://love2d.org) 11.5: `run-abyss-love.bat` in the
+main directory starts the demo with it, and `run-abyss-love --tour` the flight
+through the level. See [love11/README.md](../love11/README.md).
+
+`run-abyss.bat` starts the DOS version in a DOSBox installed in WSL. It expects
+the WSL distribution and directories named at its top.
 
 Click into the window to capture the mouse, and press Ctrl+F10 or switch to
 another window to release it. WSLg, which shows the windows of WSL, can't

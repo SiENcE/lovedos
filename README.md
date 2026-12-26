@@ -2,7 +2,7 @@
 A framework for making DOS games in Lua, in 2D and textured 3D. LoveDOS provides
 an API based on a subset of the [LÖVE](https://love2d.org/) API.
 
-![screenshot](https://cloud.githubusercontent.com/assets/3920290/21948750/ed49e9a6-d9e4-11e6-960a-1fac0ec41ee0.gif)
+![The feature demo](demo.gif) ![The Drowned Vault, a textured 3D dungeon](abyss.gif)
 
 ## Getting started
 There are no precompiled binaries of this version yet, so `love.exe` has to be
@@ -52,6 +52,12 @@ the built-in LoveDOS modules, functions and callbacks.
 
 The [doc/packaging.md](doc/packaging.md) file provides instructions for
 packaging your game for distribution.
+
+
+### On Windows
+Games made for LoveDOS, including the demos, can also be run with LÖVE 11.5 on
+Windows, eg. `love love11 demo`; `run-demo-love.bat` and `run-abyss-love.bat`
+start the two demos. See [love11/README.md](love11/README.md).
 
 
 ## System requirements
