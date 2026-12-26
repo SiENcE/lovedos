@@ -319,7 +319,7 @@ function modules.install()
     return mount(archive, mountpoint or "/", ...)
   end
 
-  function love.getVersion() return "0.2.1" end
+  function love.getVersion() return "0.3.0" end
   function love.isVersionCompatible(major, minor)
     if type(major) == "string" then major, minor = major:match("^(%d+)%.(%d+)") end
     major, minor = tonumber(major), tonumber(minor or 0)
