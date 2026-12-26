@@ -5,13 +5,13 @@ an API based on a subset of the [LÖVE](https://love2d.org/) API.
 ![The feature demo](demo.gif) ![The Drowned Vault, a textured 3D dungeon](abyss.gif)
 
 ## Getting started
-There are no precompiled binaries of this version yet, so `love.exe` has to be
-built from source: see [doc/building.md](doc/building.md). The
-[releases page](https://github.com/rxi/lovedos/releases) of the original
-project only provides version 0.2.1 from 2017, which lacks many of the features
-described here.
+Download `lovedos.zip` from the
+[releases page](https://github.com/SiENcE/lovedos/releases) and unpack it with
+its directories on a DOS computer. It contains `love.exe`, `CWSDPMI.EXE` and the
+two demos: type `DEMO` or `ABYSS` in the directory `LOVEDOS` to start them. To
+build `love.exe` from source instead see [doc/building.md](doc/building.md).
 
-`love.exe` needs a DPMI host: place `CWSDPMI.EXE` (from
+`love.exe` needs a DPMI host. If you built it yourself, place `CWSDPMI.EXE` (from
 [csdpmi7b.zip](https://www.delorie.com/pub/djgpp/current/v2misc/csdpmi7b.zip))
 in the same directory. If you're not using DOS as your operating system then
 [DOSBox](http://www.dosbox.com/) can be used to emulate a DOS computer.

@@ -1,7 +1,7 @@
 # Building LoveDOS
-There are no precompiled binaries of this version yet; the
-[releases page](https://github.com/rxi/lovedos/releases) of the original
-project only provides version 0.2.1 from 2017.
+This is only needed to change LoveDOS itself: the
+[releases page](https://github.com/SiENcE/lovedos/releases) has a package with
+`love.exe` and the demos, ready to run.
 
 
 ## Requirements
