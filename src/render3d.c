@@ -227,24 +227,37 @@ static pixel_t *allocTexels(int width, int height) {
 }
 
 
-int render3d_newTexture(const image_t *img, const char **err) {
-  texture3d_t *t = &textures[textureCount];
+int render3d_newTexture(const image_t *img, int id, const char **err) {
+  /* With an id, the picture of this texture is replaced */
+  texture3d_t *t = &textures[id ? id : textureCount];
   int w = 8, h = 8, x, y, m;
-  if (textureCount >= MAX_TEXTURES) { *err = "too many textures"; return 0; }
+  if (id) {
+    if (img->width != t->width || img->height != t->height) {
+      *err = "the image must have the size of the texture it replaces";
+      return 0;
+    }
+  } else if (textureCount >= MAX_TEXTURES) {
+    *err = "too many textures";
+    return 0;
+  }
   if (img->width > 256 || img->height > 256) {
     *err = "textures can't be larger than 256x256";
     return 0;
   }
-  memset(t, 0, sizeof(*t));
-  t->width = img->width;
-  t->height = img->height;
-  t->frame = textureCount;
+  if (id) {
+    t->glow = 0;
+  } else {
+    memset(t, 0, sizeof(*t));
+    t->width = img->width;
+    t->height = img->height;
+    t->frame = textureCount;
+  }
   while (w < img->width) w *= 2;
   while (h < img->height) h *= 2;
 
   for (m = 0; m < RENDER3D_MIPS; m++) {
     int mw = w >> m, mh = h >> m;
-    t->mip[m] = allocTexels(mw, mh);
+    if (!id) t->mip[m] = allocTexels(mw, mh);
     t->mask[m] = ((mh - 1) << 8) | (mw - 1);
     if (!t->mip[m]) { *err = "out of memory"; return 0; }
     for (y = 0; y < mh; y++) {
@@ -275,7 +288,7 @@ int render3d_newTexture(const image_t *img, const char **err) {
       }
     }
   }
-  return textureCount++;
+  return id ? id : textureCount++;
 }
 
 

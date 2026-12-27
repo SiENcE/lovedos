@@ -303,6 +303,17 @@ function love.load()
   t.check("setGlow", is(pixel(c, 80, 50), YELLOW))
   g3.setShade(0, 0, 0)
   g3.setFilter("dither")
+
+  -- The wall gets another picture
+  local green = g.newCanvas(64, 64)
+  green:mapPixel(function() return unpack(GREEN) end)
+  local other = checker(WHITE, YELLOW)
+  w = newRoom(floor, ceil, other, 5)
+  draw(2.5, 2.5, 0.5, 0)
+  local replaced = not is(pixel(c, 80, 50), GREEN) and g3.newTexture(green, other) == other
+  draw(2.5, 2.5, 0.5, 0)
+  t.check("replaced texture", replaced and is(pixel(c, 80, 50), GREEN) and t.errors(g3.newTexture, green, 1023)
+          and t.errors(g3.newTexture, g.newCanvas(32, 64), other))
   w = old
 
   w:setSeen(4, 4, false)

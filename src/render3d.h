@@ -45,7 +45,7 @@ typedef struct {
 } mesh3d_t;
 
 void render3d_deinit(void);
-int render3d_newTexture(const image_t *img, const char **err);
+int render3d_newTexture(const image_t *img, int id, const char **err);
 int render3d_prepareBlend(int tex);
 texture3d_t *render3d_getTexture(int id);
 int render3d_newMesh(const mesh3d_t *mesh);

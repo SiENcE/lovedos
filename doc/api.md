@@ -350,12 +350,16 @@ end
 Returns a new [World3D](#world3d) with the given number of cells, up to 64x64.
 All of them are solid at first.
 
-##### love.graphics3d.newTexture(image)
+##### love.graphics3d.newTexture(image [, id])
 Returns the id (a number) of a texture made from the image, which can be up to
 256x256 pixels. The image is copied. For textures which repeat (all those of
 the map) the width and height must be a power of two of at least 8; other sizes
 are fine for sprites. Textures made one after the other have consecutive ids.
 Up to 1023 can be created and they are kept until the program exits.
+
+With the id of an existing texture its picture is replaced by the image, which
+must have the same size. This way the creatures of a level can use the memory of
+those of the level before.
 
 Lit and distant surfaces use the closest colors the palette already contains,
 so load all images first and use palettes with several shades of each color.

@@ -156,20 +156,26 @@ local function reduce(src, i)
 end
 
 
-function textures3d.newTexture(img)
-  -- Returns the id or nil and an error message
-  if textureCount >= MAX_TEXTURES then return nil, "too many textures" end
+function textures3d.newTexture(img, id)
+  -- Returns the id or nil and an error message. With an id, the picture of
+  -- this texture is replaced
+  local t = textures[id or textureCount]
+  if id then
+    if img.width ~= t.width or img.height ~= t.height then
+      return nil, "the image must have the size of the texture it replaces"
+    end
+  elseif textureCount >= MAX_TEXTURES then return nil, "too many textures" end
   if img.width > 256 or img.height > 256 then
     return nil, "textures can't be larger than 256x256"
   end
-  local t = textures[textureCount]
-  t.width, t.height, t.frame = img.width, img.height, textureCount
+  if id then t.glow = 0
+  else t.width, t.height, t.frame = img.width, img.height, textureCount end
   local w, h = 8, 8
   while w < img.width do w = w * 2 end
   while h < img.height do h = h * 2 end
   for m = 0, MIPS - 1 do
     local mw, mh = rshift(w, m), rshift(h, m)
-    local out = allocTexels(mw, mh)
+    local out = id and t.mip[m] or allocTexels(mw, mh)
     t.mip[m], t.mask[m] = out, (mh - 1) * 256 + mw - 1
     for y = 0, mh - 1 do
       for x = 0, mw - 1 do
@@ -184,6 +190,7 @@ function textures3d.newTexture(img)
       end
     end
   end
+  if id then return id end
   textureCount = textureCount + 1
   return textureCount - 1
 end

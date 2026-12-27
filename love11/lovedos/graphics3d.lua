@@ -313,8 +313,12 @@ function g3.newWorld(width, height)
   return w
 end
 
-function g3.newTexture(img)
-  local id, err = render3d.newTexture(object.check(img, graphics.Image, 1))
+function g3.newTexture(img, old)
+  img = object.check(img, graphics.Image, 1)
+  if old ~= nil and not render3d.getTexture(num(old, 2)) then
+    error("bad argument #2 (bad texture)", 2)
+  end
+  local id, err = render3d.newTexture(img, old)
   if not id then error(err, 2) end
   return id
 end

@@ -612,9 +612,16 @@ int l_graphics3d_newWorld(lua_State *L) {
 
 
 int l_graphics3d_newTexture(lua_State *L) {
-  /* newTexture(image) returns the texture's id */
+  /* newTexture(image [, id]) returns the texture's id. With an id, this
+   * texture gets a new picture */
   const char *err = NULL;
-  int id = render3d_newTexture(luaobj_checkudata(L, 1, LUAOBJ_TYPE_IMAGE), &err);
+  image_t *img = luaobj_checkudata(L, 1, LUAOBJ_TYPE_IMAGE);
+  int id = 0;
+  if (!lua_isnoneornil(L, 2)) {
+    id = luaL_checkinteger(L, 2);
+    if (!render3d_getTexture(id)) luaL_argerror(L, 2, "bad texture");
+  }
+  id = render3d_newTexture(img, id, &err);
   if (!id) luaL_error(L, "%s", err);
   lua_pushinteger(L, id);
   return 1;
