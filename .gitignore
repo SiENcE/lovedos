@@ -1,2 +1,5 @@
 CLAUDE.md
 dist/
+undercov/
+run-undercov.bat
+run-undercov-love.bat
